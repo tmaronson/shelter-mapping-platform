@@ -40,3 +40,9 @@ Statistical distributions and boxplots are computed using **Pandas** and **Seabo
 * On the outlier tab, inspect the boxplot distribution and select an outlier tract to see its highlighted boundary on the map along with the five closest veterinary clinics and driving distances.
 * If you see a green circle on the map with a number, this denotes a cluster of shelters or clinics. Click on the circle to see the number of shelters denoted by the number. The cluster is used to prevent additional clutter on the map.
 
+## Data Credits & Licensing
+
+This project visualizes shelter and pet clinic locations to identify clinic deserts. The data is sourced from the following open platforms:
+
+* **OpenStreetMap:** Map data and clinic coordinates are © OpenStreetMap contributors. This data is made available under the [Open Database License (ODbL)](https://openstreetmap.org). 
+* **Petfinder:** Shelter information and pet data are provided courtesy of [Petfinder.com](https://petfinder.com). 
