@@ -1,10 +1,27 @@
+
 name: Streamlit Keep Alive
 
 on:
+  schedule:
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 jobs:
-  placeholder:
+  ping-apps:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Placeholder on main to enable branch testing"
+      - name: Ping All Streamlit Apps
+        run: |
+          # Define the list of your Streamlit app URLs
+          APPS=(
+            "https://beasties-shelter-map.streamlit.app/"
+            "https://investment-analysis-fees-equities-bonds.streamlit.app/"
+          )
+
+          # Loop through each URL in array and ping it to keep active.
+          for URL in "${APPS[@]}"; do
+            echo "-----------------------------------"
+            echo "Pinging: $URL"
+            # Access URL for apps. '|| true' ensures failing app won't crash the loop and fail to load other apps.
+            google-chrome --headless --no-sandbox --disable-gpu --virtual-time-budget=15000 --dump-dom "$URL" > /dev/null 2>&1 || true
+          done
