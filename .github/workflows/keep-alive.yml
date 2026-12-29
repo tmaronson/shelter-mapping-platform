@@ -1,0 +1,10 @@
+name: Streamlit Keep Alive
+
+on:
+  workflow_dispatch:
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Placeholder on main to enable branch testing"
